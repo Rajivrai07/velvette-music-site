@@ -12,92 +12,128 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:#060606;color:#f2ecdc;min-height:100vh;overflow-x:hidden;
-  background-image:
-    radial-gradient(700px 420px at 50% -60px, rgba(232,197,71,.14), transparent 65%),
-    radial-gradient(600px 500px at 8% 40%, rgba(184,134,11,.08), transparent 60%),
-    radial-gradient(600px 500px at 92% 70%, rgba(184,134,11,.08), transparent 60%);}
+body{font-family:'Inter',system-ui,sans-serif;background:#050508;color:#f5f1e6;min-height:100vh;overflow-x:hidden;padding-bottom:122px}
+/* Colourful aurora backdrop — the glass lenses refract these colours */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#050508}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.aurora .a1{width:58vmax;height:58vmax;left:-15vmax;top:-24vmax;opacity:.62;
+  background:radial-gradient(circle at 38% 38%,#ff5e9c 0%,#c22a7d 42%,rgba(194,42,125,0) 70%);
+  animation:drift1 26s ease-in-out infinite alternate}
+.aurora .a2{width:54vmax;height:54vmax;right:-17vmax;top:4vmax;opacity:.6;
+  background:radial-gradient(circle at 40% 40%,#7c5cff 0%,#4c1d95 45%,rgba(76,29,149,0) 70%);
+  animation:drift2 32s ease-in-out infinite alternate}
+.aurora .a3{width:50vmax;height:50vmax;left:4vmax;bottom:-26vmax;opacity:.55;
+  background:radial-gradient(circle at 40% 40%,#2ea6ff 0%,#1d4ed8 45%,rgba(29,78,216,0) 70%);
+  animation:drift1 38s ease-in-out infinite alternate-reverse}
+.aurora .a4{width:36vmax;height:36vmax;right:8vmax;bottom:-12vmax;opacity:.4;
+  background:radial-gradient(circle at 40% 40%,#e8c547 0%,#92600a 45%,rgba(146,96,10,0) 70%);
+  animation:drift2 30s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(7vmax,5vmax) scale(1.13)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.09)}to{transform:translate(-6vmax,7vmax) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
 h1,h2{font-family:'Playfair Display',serif}
 .gold-text{background:linear-gradient(120deg,#fbf3c8 0%,#e8c547 38%,#b8860b 68%,#f6e27a 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
 section{padding:56px 0}
 .sec-head{text-align:center;margin-bottom:34px}
-.sec-head h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
-.sec-head p{color:#b9b09a;max-width:560px;margin:0 auto;line-height:1.65;font-size:15px}
+.sec-head h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.sec-head p{color:#e3ddcb;max-width:560px;margin:0 auto;line-height:1.65;font-size:15px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .hero{padding:60px 0 26px;text-align:center}
 .app-logo{width:128px;height:128px;border-radius:34px;display:block;margin:0 auto 22px;
-  box-shadow:0 0 0 2.5px rgba(232,197,71,.65),0 0 70px rgba(232,197,71,.35),0 18px 44px rgba(0,0,0,.6)}
-.app-name{font-size:clamp(42px,9vw,62px);font-weight:800;line-height:1.1;margin-bottom:10px}
-.badge{display:inline-block;font-size:12.5px;font-weight:700;color:#e8c547;letter-spacing:1.5px;text-transform:uppercase;
-  border:1px solid rgba(232,197,71,.45);border-radius:999px;padding:7px 18px;background:rgba(232,197,71,.07);margin-bottom:12px}
-.tagline{color:#b9b09a;font-size:15.5px;line-height:1.65;max-width:460px;margin:0 auto}
+  box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 80px rgba(255,94,156,.4),0 24px 54px rgba(0,0,0,.6)}
+.app-name{font-size:clamp(42px,9vw,62px);font-weight:800;line-height:1.1;margin-bottom:14px;
+  filter:drop-shadow(0 3px 22px rgba(0,0,0,.6))}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:999px;padding:9px 20px;margin-bottom:14px;overflow:hidden}
+.tagline{color:#ece6d4;font-size:15.5px;line-height:1.65;max-width:460px;margin:0 auto;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+/* ---- Liquid glass surface (frosted fallback; JS upgrades to real lensing) ---- */
+.lg{position:relative;background:rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(14px) saturate(175%);
+  backdrop-filter:blur(14px) saturate(175%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),
+    inset 1px 0 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.16),
+    0 18px 44px rgba(0,0,0,.42)}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 38%,rgba(255,255,255,0) 58%,rgba(255,255,255,.12) 100%)}
+.lg>*{position:relative;z-index:1}
 .slider-shell{position:relative}
 .slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;
   scrollbar-width:none;-ms-overflow-style:none}
 .slider::-webkit-scrollbar{display:none}
 .slide{flex:0 0 auto;width:196px;scroll-snap-align:start;text-align:center}
 .slide img{width:196px;height:375px;object-fit:cover;object-position:top;border-radius:26px;display:block;
-  border:1.5px solid rgba(232,197,71,.4);box-shadow:0 14px 34px rgba(0,0,0,.55);background:#111}
-.slide span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:#e8c547}
+  border:1.5px solid rgba(255,255,255,.35);box-shadow:0 16px 38px rgba(0,0,0,.55);background:#111}
+.slide span{display:block;margin-top:10px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .snav{display:flex;gap:10px;justify-content:center;margin-top:6px}
-.snav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,197,71,.5);background:rgba(232,197,71,.07);
-  color:#e8c547;font-size:20px;cursor:pointer;transition:all .2s}
-.snav button:hover{background:linear-gradient(120deg,#fbf3c8,#e8c547);color:#241a04}
+.snav button{width:46px;height:46px;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;overflow:hidden;
+  transition:transform .2s}
+.snav button:hover{transform:scale(1.1)}
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.feat{background:linear-gradient(160deg,#121212,#0a0a0a);border:1px solid rgba(232,197,71,.22);border-radius:20px;
-  padding:26px 22px;transition:transform .2s,border-color .2s,box-shadow .2s}
-.feat:hover{transform:translateY(-5px);border-color:rgba(232,197,71,.55);box-shadow:0 14px 40px rgba(232,197,71,.12)}
+.feat{border-radius:24px;padding:26px 22px;overflow:hidden;background:rgba(14,14,24,.36);
+  transition:transform .25s}
+.feat:hover{transform:translateY(-5px)}
 .feat .ico{width:46px;height:46px;border-radius:14px;background:linear-gradient(120deg,#fbf3c8,#e8c547 45%,#c99b2e);
-  display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px}
-.feat h3{font-size:18px;margin-bottom:8px;color:#fbf3c8;font-family:'Inter',sans-serif;font-weight:700}
-.feat p{color:#b9b09a;font-size:14px;line-height:1.65}
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px rgba(0,0,0,.35)}
+.feat h3{font-size:18px;margin-bottom:8px;color:#fff;font-family:'Inter',sans-serif;font-weight:700}
+.feat p{color:#e6e0cd;font-size:14px;line-height:1.65}
 .faq{max-width:720px;margin:0 auto;display:grid;gap:12px}
-.faq details{background:#101010;border:1px solid rgba(232,197,71,.25);border-radius:16px;overflow:hidden;transition:border-color .2s}
-.faq details[open]{border-color:rgba(232,197,71,.55)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq details{border-radius:20px;overflow:hidden;background:rgba(14,14,24,.36)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;font-size:15px;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:#e8c547;font-size:22px;font-weight:700;flex:none;transition:transform .2s}
+.faq summary::after{content:"+";color:#f6e27a;font-size:22px;font-weight:700;flex:none;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq .ans{padding:0 20px 18px;color:#b9b09a;font-size:14px;line-height:1.7}
+.faq .ans{padding:0 20px 18px;color:#e6e0cd;font-size:14px;line-height:1.7}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.post{background:linear-gradient(160deg,#121212,#0a0a0a);border:1px solid rgba(232,197,71,.22);border-radius:20px;
-  padding:24px 22px;display:flex;flex-direction:column}
-.post .kicker{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#e8c547;margin-bottom:10px}
-.post h3{font-size:17px;font-family:'Inter',sans-serif;font-weight:700;margin-bottom:10px;line-height:1.45}
-.post p{color:#b9b09a;font-size:13.5px;line-height:1.7;margin-bottom:12px}
+.post{border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;overflow:hidden;background:rgba(14,14,24,.36)}
+.post .kicker{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f6e27a;margin-bottom:10px}
+.post h3{font-size:17px;font-family:'Inter',sans-serif;font-weight:700;margin-bottom:10px;line-height:1.45;color:#fff}
+.post p{color:#e6e0cd;font-size:13.5px;line-height:1.7;margin-bottom:12px}
 .post details{margin-top:auto}
-.post summary{cursor:pointer;list-style:none;color:#e8c547;font-weight:700;font-size:13.5px}
+.post summary{cursor:pointer;list-style:none;color:#f6e27a;font-weight:700;font-size:13.5px}
 .post summary::-webkit-details-marker{display:none}
-.post .full{color:#b9b09a;font-size:13.5px;line-height:1.75;padding-top:10px}
-.dl-band{margin-top:20px;background:linear-gradient(120deg,#171204,#0d0b06 60%,#171204);
-  border-top:1px solid rgba(232,197,71,.25);border-bottom:1px solid rgba(232,197,71,.25);text-align:center;padding:64px 22px}
-.dl-band h2{font-size:clamp(30px,5vw,46px);margin-bottom:10px}
-.dl-band p{color:#b9b09a;margin-bottom:24px;font-size:15px}
+.post .full{color:#e6e0cd;font-size:13.5px;line-height:1.75;padding-top:10px}
+.dl-band{margin-top:20px;text-align:center;padding:64px 22px}
+.dl-band h2{font-size:clamp(30px,5vw,46px);margin-bottom:10px;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.dl-band p{color:#ece6d4;margin-bottom:24px;font-size:15px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;
-  border-radius:999px;padding:16px 40px;font-size:16px;margin:6px;transition:transform .18s,box-shadow .18s;border:none;cursor:pointer}
-.btn-gold{background:linear-gradient(120deg,#fbf3c8,#e8c547 45%,#c99b2e);color:#241a04;
-  box-shadow:0 10px 34px rgba(232,197,71,.35);min-width:280px}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(232,197,71,.5)}
-.btn-ghost{background:transparent;color:#e8c547;box-shadow:inset 0 0 0 1.5px rgba(232,197,71,.55);min-width:280px}
-.btn-ghost:hover{transform:translateY(-2px);background:rgba(232,197,71,.08)}
-.dl-note{color:#8d8672;font-size:12.5px;margin-top:14px}
+  border-radius:999px;padding:16px 40px;font-size:16px;margin:6px;transition:transform .18s,box-shadow .18s;cursor:pointer;overflow:hidden}
+.btn-gold{position:relative;background:linear-gradient(120deg,#fbf3c8,#e8c547 45%,#c99b2e);color:#241a04;border:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 6px rgba(146,96,10,.45),0 12px 38px rgba(232,197,71,.4);min-width:280px}
+.btn-gold::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%)}
+.btn-gold:hover{transform:translateY(-2px) scale(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 48px rgba(232,197,71,.55)}
+.btn-ghost{color:#fff;min-width:280px}
+.btn-ghost:hover{transform:translateY(-2px) scale(1.02)}
+.dl-note{color:#d8d2bd;font-size:12.5px;margin-top:14px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 footer{padding:34px 0 26px;text-align:center}
 .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.soc{text-decoration:none;color:#f2ecdc;font-size:13px;font-weight:600;border:1px solid rgba(232,197,71,.4);
-  border-radius:999px;padding:9px 18px;background:rgba(232,197,71,.05);transition:all .2s}
-.soc:hover{background:linear-gradient(120deg,#fbf3c8,#e8c547);color:#241a04}
-.copy{color:#8d8672;font-size:12.5px}
-.copy b{color:#e8c547}
+.soc{text-decoration:none;color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:10px 19px;overflow:hidden;
+  transition:transform .2s}
+.soc:hover{transform:translateY(-2px) scale(1.04)}
+.copy{color:#d8d2bd;font-size:12.5px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.copy b{color:#f6e27a}
+/* ---- Floating liquid-glass dock (like the app) ---- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:60;display:flex;gap:2px;padding:9px 11px;border-radius:36px;max-width:96vw;overflow:hidden}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#fff;
+  font-size:10.5px;font-weight:600;padding:7px 14px;border-radius:26px;transition:background .2s,transform .2s;
+  text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.dock a span{font-size:19px;line-height:1.15}
+.dock a:hover,.dock a:active{background:rgba(255,255,255,.2);transform:translateY(-3px) scale(1.07)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<header class="hero wrap">
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+<header class="hero wrap" id="top">
   <img class="app-logo" src="data:image/jpeg;base64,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" alt="VibeSonic logo">
   <h1 class="app-name"><span class="gold-text">VibeSonic</span></h1>
-  <div class="badge">v1.9.0 • Latest</div>
+  <div class="badge lg">v1.9.0 • Latest</div>
   <p class="tagline">Your music, your vibe — stream millions of songs free, in a premium black &amp; gold experience.</p>
 </header>
 <section id="screenshots" style="padding-top:26px">
@@ -118,8 +154,8 @@ footer{padding:34px 0 26px;text-align:center}
         <div class="slide"><img src="assets/shot-about-new.jpg" alt="About"><span>About</span></div>
       </div>
       <div class="snav">
-        <button onclick="slideBy(-1)" aria-label="Previous">‹</button>
-        <button onclick="slideBy(1)" aria-label="Next">›</button>
+        <button class="lg" onclick="slideBy(-1)" aria-label="Previous">‹</button>
+        <button class="lg" onclick="slideBy(1)" aria-label="Next">›</button>
       </div>
     </div>
   </div>
@@ -131,12 +167,12 @@ footer{padding:34px 0 26px;text-align:center}
       <p>Everything a music lover needs — nothing they don't.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat reveal"><div class="ico">▶</div><h3>Background Play</h3><p>Songs keep playing while you use other apps or lock your phone.</p></div>
-      <div class="feat reveal"><div class="ico">⤓</div><h3>Offline Downloads</h3><p>Save your favourites and listen anywhere — no internet needed.</p></div>
-      <div class="feat reveal"><div class="ico">🎵</div><h3>Synced Lyrics</h3><p>Sing along with real-time synced lyrics on the Now Playing screen.</p></div>
-      <div class="feat reveal"><div class="ico">🔍</div><h3>Smart Search</h3><p>Search millions of songs, artists and lyrics — with suggestions that fix typos.</p></div>
-      <div class="feat reveal"><div class="ico">✦</div><h3>Moods &amp; Moments</h3><p>Explore playlists for every mood — Chill, Party, Gaming, Romance &amp; more.</p></div>
-      <div class="feat reveal"><div class="ico">♥</div><h3>Free Forever</h3><p>No subscriptions, no sign-up walls. Just press play.</p></div>
+      <div class="feat reveal lg"><div class="ico">▶</div><h3>Background Play</h3><p>Songs keep playing while you use other apps or lock your phone.</p></div>
+      <div class="feat reveal lg"><div class="ico">⤓</div><h3>Offline Downloads</h3><p>Save your favourites and listen anywhere — no internet needed.</p></div>
+      <div class="feat reveal lg"><div class="ico">🎵</div><h3>Synced Lyrics</h3><p>Sing along with real-time synced lyrics on the Now Playing screen.</p></div>
+      <div class="feat reveal lg"><div class="ico">🔍</div><h3>Smart Search</h3><p>Search millions of songs, artists and lyrics — with suggestions that fix typos.</p></div>
+      <div class="feat reveal lg"><div class="ico">✦</div><h3>Moods &amp; Moments</h3><p>Explore playlists for every mood — Chill, Party, Gaming, Romance &amp; more.</p></div>
+      <div class="feat reveal lg"><div class="ico">♥</div><h3>Free Forever</h3><p>No subscriptions, no sign-up walls. Just press play.</p></div>
     </div>
   </div>
 </section>
@@ -146,13 +182,13 @@ footer{padding:34px 0 26px;text-align:center}
       <h2>Questions, <span class="gold-text">Answered</span></h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Kya VibeSonic free hai?</summary><div class="ans">Haan, 100% free. Koi subscription nahi, koi hidden charges nahi — bas download karo aur gaane suno.</div></details>
-      <details class="reveal"><summary>Kya sign-up karna zaroori hai?</summary><div class="ans">Nahi. Bina account banaye app chalao. Agar personalised recommendations chahiye to YouTube Music se sign-in kar sakte ho — optional hai.</div></details>
-      <details class="reveal"><summary>Mere phone pe chalega?</summary><div class="ans">Android 8.0 ya usse upar ke sabhi phones pe chalega. Do version hain — modern 64-bit phones ke liye arm64 wala, aur purane 32-bit phones ke liye alag wala button neeche diya hai.</div></details>
-      <details class="reveal"><summary>Kya gaane background mein chalenge?</summary><div class="ans">Haan! Screen off kar do ya doosra app khol lo — gaana rukega nahi. Notification se play/pause bhi control kar sakte ho.</div></details>
-      <details class="reveal"><summary>Kya gaane download kar sakte hain?</summary><div class="ans">Haan. Kisi bhi gaane ya playlist ko offline save karo aur bina internet ke suno — Library &gt; Downloads mein milenge.</div></details>
-      <details class="reveal"><summary>Install karte waqt "harmful app" warning aaye to?</summary><div class="ans">Ye Google Play Protect ka warning hai jo Play Store ke bahar download ki gayi har app par aata hai. VibeSonic poori tarah safe hai — bas "Install anyway" dabao.</div></details>
-      <details class="reveal"><summary>Update kaise milega?</summary><div class="ans">App mein About &gt; Check for updates se, ya isi website se hamesha latest APK download kar sakte ho.</div></details>
+      <details class="reveal lg"><summary>Kya VibeSonic free hai?</summary><div class="ans">Haan, 100% free. Koi subscription nahi, koi hidden charges nahi — bas download karo aur gaane suno.</div></details>
+      <details class="reveal lg"><summary>Kya sign-up karna zaroori hai?</summary><div class="ans">Nahi. Bina account banaye app chalao. Agar personalised recommendations chahiye to YouTube Music se sign-in kar sakte ho — optional hai.</div></details>
+      <details class="reveal lg"><summary>Mere phone pe chalega?</summary><div class="ans">Android 8.0 ya usse upar ke sabhi phones pe chalega. Do version hain — modern 64-bit phones ke liye arm64 wala, aur purane 32-bit phones ke liye alag wala button neeche diya hai.</div></details>
+      <details class="reveal lg"><summary>Kya gaane background mein chalenge?</summary><div class="ans">Haan! Screen off kar do ya doosra app khol lo — gaana rukega nahi. Notification se play/pause bhi control kar sakte ho.</div></details>
+      <details class="reveal lg"><summary>Kya gaane download kar sakte hain?</summary><div class="ans">Haan. Kisi bhi gaane ya playlist ko offline save karo aur bina internet ke suno — Library &gt; Downloads mein milenge.</div></details>
+      <details class="reveal lg"><summary>Install karte waqt "harmful app" warning aaye to?</summary><div class="ans">Ye Google Play Protect ka warning hai jo Play Store ke bahar download ki gayi har app par aata hai. VibeSonic poori tarah safe hai — bas "Install anyway" dabao.</div></details>
+      <details class="reveal lg"><summary>Update kaise milega?</summary><div class="ans">App mein About &gt; Check for updates se, ya isi website se hamesha latest APK download kar sakte ho.</div></details>
     </div>
   </div>
 </section>
@@ -163,25 +199,25 @@ footer{padding:34px 0 26px;text-align:center}
       <p>Tips &amp; tricks to get the most out of VibeSonic.</p>
     </div>
     <div class="blog-grid">
-      <div class="post reveal">
+      <div class="post reveal lg">
         <div class="kicker">Guide</div>
         <h3>Background mein gaane kaise chalaye</h3>
         <p>Screen off karke bhi music rukna nahi chahiye — VibeSonic mein ye default hai…</p>
         <details><summary>Read more →</summary><div class="full">Koi bhi gaana play karo, phir home button dabao ya screen lock kar do — gaana chalta rahega. Notification panel se play, pause aur next track control karo. Battery bachane ke liye app background restrictions mein "Unrestricted" rakho taaki system music ko rok na de.</div></details>
       </div>
-      <div class="post reveal">
+      <div class="post reveal lg">
         <div class="kicker">Guide</div>
         <h3>Gaane offline download kaise kare</h3>
         <p>Internet na ho tab bhi apne favourite gaane suno…</p>
         <details><summary>Read more →</summary><div class="full">Kisi gaane ya playlist ke paas download icon dabao — wo tumhare phone mein save ho jayega. Library tab &gt; Downloads mein saare offline gaane milenge. Ek baar download ho jaye, phir flight mode mein bhi full quality mein suno.</div></details>
       </div>
-      <div class="post reveal">
+      <div class="post reveal lg">
         <div class="kicker">Tips</div>
         <h3>Synced lyrics ke saath gungunao</h3>
         <p>Gaane ke bol screen par gaane ke saath-saath chalte hain…</p>
         <details><summary>Read more →</summary><div class="full">Now Playing screen par lyrics button dabao — gaane ke bol real-time mein highlight honge. Naya gaana seekhna ho ya karaoke night ho, synced lyrics har pal saath dete hain.</div></details>
       </div>
-      <div class="post reveal">
+      <div class="post reveal lg">
         <div class="kicker">Discover</div>
         <h3>Naye gaane discover kaise kare</h3>
         <p>Explore tab tumhare mood ke hisaab se playlists sajata hai…</p>
@@ -195,18 +231,26 @@ footer{padding:34px 0 26px;text-align:center}
   <p>Download VibeSonic v1.9.0 free for Android.</p>
   <div>
     <a class="btn btn-gold" href="https://github.com/Rajivrai07/Velvette-Music/releases/download/v1.9.0/VibeSonic-v1.9.0-arm64.apk">⬇ Download APK</a><br>
-    <a class="btn btn-ghost" href="https://github.com/Rajivrai07/Velvette-Music/releases/download/v1.7.1/Velvette-Music-armeabi-v7a.apk">Older phones (32-bit)</a>
+    <a class="btn btn-ghost lg" href="https://github.com/Rajivrai07/Velvette-Music/releases/download/v1.7.1/Velvette-Music-armeabi-v7a.apk">Older phones (32-bit)</a>
   </div>
   <div class="dl-note">Android 8.0+ &nbsp;•&nbsp; 100% free &nbsp;•&nbsp; No sign-up needed</div>
 </div>
 <footer>
   <div class="socials">
-    <a class="soc" href="https://www.youtube.com/@rajivlive143" target="_blank" rel="noopener">▶ YouTube</a>
-    <a class="soc" href="https://www.youtube.com/@rajivshortsff143" target="_blank" rel="noopener">▶ Shorts</a>
-    <a class="soc" href="https://www.instagram.com/Rajivrai.07" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="soc lg" href="https://www.youtube.com/@rajivlive143" target="_blank" rel="noopener">▶ YouTube</a>
+    <a class="soc lg" href="https://www.youtube.com/@rajivshortsff143" target="_blank" rel="noopener">▶ Shorts</a>
+    <a class="soc lg" href="https://www.instagram.com/Rajivrai.07" target="_blank" rel="noopener">📸 Instagram</a>
   </div>
   <div class="copy">© 2026 <b>RAJIV RAI</b> • VibeSonic</div>
 </footer>
+
+<nav class="dock lg" aria-label="Site">
+  <a href="#top"><span>🏠</span>Home</a>
+  <a href="#screenshots"><span>📱</span>Preview</a>
+  <a href="#features"><span>✦</span>Features</a>
+  <a href="#faq"><span>❓</span>FAQ</a>
+  <a href="#download"><span>⬇</span>Download</a>
+</nav>
 <script>
 function slideBy(dir){
   const s=document.getElementById('shotSlider');
@@ -214,8 +258,92 @@ function slideBy(dir){
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Real liquid-glass lensing =====
+   For every .lg element we generate a displacement map from its exact
+   rounded-rect shape (signed distance field). An SVG filter refracts the
+   backdrop through that map with chromatic aberration, and the result is
+   applied as backdrop-filter — so the background genuinely bends at the
+   glass edges like a real lens. Browsers without url() backdrop-filter
+   keep the frosted-glass CSS fallback. */
+(function(){
+  var test=document.createElement('div');
+  test.style.backdropFilter='url(#lg-test)';
+  if(test.style.backdropFilter.indexOf('url')!==0) return;
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  document.body.appendChild(svg);
+  function sdf(x,y,w,h,r){
+    var qx=Math.abs(x-w/2)-(w/2-r), qy=Math.abs(y-h/2)-(h/2-r);
+    var ax=Math.max(qx,0), ay=Math.max(qy,0);
+    return Math.hypot(ax,ay)+Math.min(Math.max(qx,qy),0)-r;
+  }
+  function displacementMap(w,h,r,bezel){
+    var ds=Math.min(1,420/Math.max(w,h));
+    var W=Math.max(2,Math.round(w*ds)), H=Math.max(2,Math.round(h*ds));
+    var c=document.createElement('canvas'); c.width=W; c.height=H;
+    var ctx=c.getContext('2d'), img=ctx.createImageData(W,H), data=img.data;
+    for(var j=0;j<H;j++)for(var i=0;i<W;i++){
+      var x=(i+.5)/ds, y=(j+.5)/ds, d=sdf(x,y,w,h,r), k=(j*W+i)*4;
+      var dx=0, dy=0;
+      if(d<0 && d>-bezel){
+        var t=-d/bezel, m=Math.pow(1-t,1.7), e=1.6;
+        var gx=sdf(x+e,y,w,h,r)-sdf(x-e,y,w,h,r);
+        var gy=sdf(x,y+e,w,h,r)-sdf(x,y-e,w,h,r);
+        var gl=Math.hypot(gx,gy)||1;
+        dx=-(gx/gl)*m; dy=-(gy/gl)*m;
+      }
+      data[k]=128+dx*127; data[k+1]=128+dy*127; data[k+2]=128; data[k+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+    return c.toDataURL();
+  }
+  var uid=0;
+  function applyLens(el){
+    var w=el.offsetWidth, h=el.offsetHeight;
+    if(!w||!h) return;
+    var r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    r=Math.min(r,w/2,h/2);
+    var bezel=Math.max(10,Math.min(24,h*.42));
+    var shift=el.classList.contains('dock')?32:(h<70?26:38);
+    var S=shift*2, id='lg-'+(++uid);
+    var map=displacementMap(w,h,r,bezel);
+    var f=document.createElementNS(NS,'filter');
+    f.setAttribute('id',id);
+    f.setAttribute('x','-8%'); f.setAttribute('y','-8%');
+    f.setAttribute('width','116%'); f.setAttribute('height','116%');
+    f.setAttribute('color-interpolation-filters','sRGB');
+    f.innerHTML=
+      '<feImage href="'+map+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none" result="map"/>'
+      +'<feDisplacementMap in="SourceGraphic" in2="map" scale="'+S+'" xChannelSelector="R" yChannelSelector="G" result="dR"/>'
+      +'<feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cR"/>'
+      +'<feDisplacementMap in="SourceGraphic" in2="map" scale="'+(S*.9)+'" xChannelSelector="R" yChannelSelector="G" result="dG"/>'
+      +'<feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cG"/>'
+      +'<feDisplacementMap in="SourceGraphic" in2="map" scale="'+(S*.8)+'" xChannelSelector="R" yChannelSelector="G" result="dB"/>'
+      +'<feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0" result="cB"/>'
+      +'<feBlend in="cR" in2="cG" mode="screen" result="cRG"/>'
+      +'<feBlend in="cRG" in2="cB" mode="screen"/>';
+    if(el.dataset.lgId){
+      var old=document.getElementById(el.dataset.lgId);
+      if(old) old.remove();
+    }
+    svg.appendChild(f);
+    el.dataset.lgId=id;
+    var bf='url(#'+id+') blur(1.2px) saturate(180%) brightness(1.07)';
+    el.style.backdropFilter=bf;
+    el.style.webkitBackdropFilter=bf;
+  }
+  var els=Array.prototype.slice.call(document.querySelectorAll('.lg'));
+  function applyAll(){ els.forEach(applyLens); }
+  applyAll();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(applyAll);
+  var rt;
+  addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(applyAll,180); });
+  document.querySelectorAll('details.lg').forEach(function(d){
+    d.addEventListener('toggle',function(){ setTimeout(function(){ applyLens(d); },60); });
+  });
+})();
 </script>
 </body></html>
-</html>
-</html>
-</html>
